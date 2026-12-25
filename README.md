@@ -77,12 +77,13 @@ Os nomes e conteúdos detalhados das aulas estão registrados no [`checklist-est
 ```
 pos-java-ia-unipds/
 ├── docs/                      # Anotações inteligentes, mapas mentais e conceitos-chave por módulo
+│   ├── 00-introducao-java/
 │   ├── 01-fundamentos-java/
 │   ├── 02-desenvolvimento-backend/
 │   └── ...
 ├── labs/                      # Códigos práticos, POCs e exercícios desenvolvidos nas aulas
-│   ├── modulo-01-fundamentos-java/
-│   ├── modulo-02-desenvolvimento-backend/
+│   ├── 01-fundamentos-java/
+│   ├── 02-desenvolvimento-backend/
 │   └── ...
 ├── checklist-estudos.html     # Acompanhamento detalhado das disciplinas
 └── README.md

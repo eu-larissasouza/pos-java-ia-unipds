@@ -1,9 +1,29 @@
 # IDEs
 .idea/
+.vscode/
 *.iml
+*.ipr
+*.iws
 
-# Compilação e Build
+# Artefatos de compilação e build
 out/
 target/
-.gradle/
 build/
+.gradle/
+bin/
+
+# Logs e arquivos temporários
+*.log
+*.tmp
+*.swp
+*.orig
+*.rej
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Ambiente local
+.env
+.env.*
+*.local
