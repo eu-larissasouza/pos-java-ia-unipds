@@ -1,0 +1,2170 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checklist de Estudos — Pós Java + IA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        /* Identidade Visual das Palestras — Dark Mode Padrão */
+        --bg: #17122e;
+        --surface: #221b3d;
+        --surface-alt: #261d4a;
+        --bg-deep: #0e0a1f;
+        --text: #fff6e9;
+        --muted: #b9b2d0;
+        --border: #3b3163;
+        --primary: #e8338c;
+        --primary-hover: #ff5ca8;
+        --accent: #f5873b;
+        --accent-soft: rgba(245, 135, 59, 0.16);
+        --purple: #6a2bdb;
+        --gold: #ffd27a;
+        --blue: #3b5bff;
+        --blue-light: #8fa2ff;
+        --success: #4ade80;
+        --success-bg: rgba(74, 222, 128, 0.14);
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        --radius: 16px;
+        --font-sans:
+          'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+          Roboto, sans-serif;
+        --font-code:
+          'Fira Code', 'JetBrains Mono', ui-monospace, Consolas, monospace;
+      }
+
+      [data-theme='light'] {
+        --bg: #fff8f3;
+        --surface: #ffffff;
+        --surface-alt: #fff1e6;
+        --bg-deep: #f8ede5;
+        --text: #2a1d24;
+        --muted: #6e5964;
+        --border: #f0d7c7;
+        --primary: #e8338c;
+        --primary-hover: #c92274;
+        --accent: #f5873b;
+        --accent-soft: #ffe8d6;
+        --purple: #6a2bdb;
+        --gold: #ffd27a;
+        --blue: #3b5bff;
+        --blue-light: #5c76ff;
+        --success: #16a34a;
+        --success-bg: #dcfce7;
+        --shadow: 0 8px 24px rgba(106, 43, 219, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: var(--font-sans);
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+        padding: 20px 14px 60px;
+        transition:
+          background 0.25s,
+          color 0.25s;
+      }
+
+      .container {
+        max-width: 980px;
+        margin: 0 auto;
+      }
+
+      header {
+        background: linear-gradient(
+          135deg,
+          var(--purple),
+          var(--primary) 55%,
+          var(--accent)
+        );
+        color: #fff6e9;
+        padding: 26px 24px;
+        border-radius: 22px;
+        box-shadow: var(--shadow);
+        margin-bottom: 18px;
+      }
+      .header-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header h1 {
+        font-size: 1.55rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      header p {
+        opacity: 0.92;
+        font-size: 0.95rem;
+        margin-top: 4px;
+      }
+
+      .header-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        padding: 8px 14px;
+        border-radius: 10px;
+        font-family: var(--font-sans);
+        font-size: 0.86rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition:
+          transform 0.12s,
+          background 0.2s,
+          border-color 0.2s;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+        border-color: var(--primary);
+      }
+      .btn-header {
+        background: rgba(255, 255, 255, 0.16);
+        color: #fff6e9;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(6px);
+      }
+      .btn-header:hover {
+        background: rgba(255, 255, 255, 0.26);
+        border-color: #fff6e9;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: #fff6e9;
+        border-color: transparent;
+      }
+      .btn-primary:hover {
+        background: var(--primary-hover);
+      }
+      .btn-danger {
+        color: #fda4af;
+        border-color: #5c2030;
+      }
+      [data-theme='light'] .btn-danger {
+        color: #e11d48;
+        border-color: #fecdd3;
+      }
+
+      .progress-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px 20px;
+        margin-bottom: 16px;
+        box-shadow: var(--shadow);
+      }
+      .progress-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 700;
+        font-size: 0.95rem;
+        margin-bottom: 8px;
+      }
+      .bar-bg {
+        height: 12px;
+        background: var(--bg-deep);
+        border-radius: 99px;
+        overflow: hidden;
+      }
+      .bar-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(
+          90deg,
+          var(--purple),
+          var(--primary),
+          var(--accent)
+        );
+        border-radius: 99px;
+        transition: width 0.35s ease;
+      }
+
+      .toolbar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+      .search-box {
+        flex: 1;
+        min-width: 210px;
+        position: relative;
+      }
+      .search-box input {
+        width: 100%;
+        padding: 10px 14px 10px 38px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-family: var(--font-sans);
+        font-size: 0.92rem;
+        outline: none;
+      }
+      .search-box input:focus {
+        border-color: var(--primary);
+      }
+      .search-icon {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        opacity: 0.6;
+        pointer-events: none;
+      }
+
+      .status-pills {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .pill {
+        padding: 7px 13px;
+        border-radius: 99px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+        font-family: var(--font-sans);
+        font-size: 0.84rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .pill.active {
+        background: var(--primary);
+        color: #fff6e9;
+        border-color: var(--primary);
+      }
+
+      .disc-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        margin-bottom: 16px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+      .disc-header {
+        padding: 16px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        background: var(--surface-alt);
+        user-select: none;
+      }
+      .disc-title {
+        font-size: 1.05rem;
+        font-weight: 800;
+      }
+      .disc-meta {
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .disc-badge-wrap {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .disc-badge {
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 99px;
+        background: var(--bg-deep);
+        border: 1px solid var(--border);
+        white-space: nowrap;
+      }
+      .disc-badge.done {
+        background: var(--success-bg);
+        color: var(--success);
+        border-color: transparent;
+      }
+      .disc-badge.custom {
+        background: var(--accent-soft);
+        color: var(--accent);
+        border-color: transparent;
+      }
+      .disc-body {
+        padding: 14px 20px 20px;
+        display: block;
+      }
+      .disc-card.collapsed .disc-body {
+        display: none;
+      }
+
+      .disc-actions-bar {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .group-title {
+        font-size: 0.84rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--gold);
+        margin: 14px 0 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      [data-theme='light'] .group-title {
+        color: var(--primary);
+      }
+      .group-title.completed-title {
+        color: var(--success);
+        margin-top: 18px;
+      }
+      .group-title:first-child {
+        margin-top: 2px;
+      }
+
+      .item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 9px 12px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        margin-bottom: 7px;
+        background: var(--bg-deep);
+        transition:
+          background 0.15s,
+          border-color 0.15s;
+      }
+      .item:hover {
+        border-color: var(--accent);
+      }
+      .item input[type='checkbox'] {
+        width: 18px;
+        height: 18px;
+        margin-top: 2px;
+        accent-color: var(--primary);
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .item-content {
+        flex: 1;
+      }
+      .item-title {
+        font-size: 0.93rem;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .item.checked {
+        background: var(--surface-alt);
+        opacity: 0.82;
+      }
+      .item.checked .item-title {
+        text-decoration: line-through;
+        color: var(--muted);
+      }
+      .item-hint {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 99px;
+        margin-left: 6px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        vertical-align: middle;
+      }
+      .tag-date {
+        background: var(--bg-deep);
+        color: var(--blue-light);
+        border: 1px solid var(--border);
+        font-family: var(--font-code);
+      }
+
+      .upcoming-item {
+        padding: 10px 14px;
+        border: 1px dashed var(--border);
+        border-radius: 12px;
+        margin-bottom: 7px;
+        font-size: 0.92rem;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .empty {
+        text-align: center;
+        padding: 34px 16px;
+        color: var(--muted);
+        background: var(--surface);
+        border: 1px dashed var(--border);
+        border-radius: var(--radius);
+      }
+
+      /* Modals */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(14, 10, 31, 0.72);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        z-index: 100;
+        backdrop-filter: blur(5px);
+      }
+      .modal-backdrop.open {
+        display: flex;
+      }
+      .modal {
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        max-width: 480px;
+        width: 100%;
+        max-height: 92vh;
+        overflow-y: auto;
+        padding: 22px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      }
+      .modal.modal-lg {
+        max-width: 720px;
+      }
+      .modal h3 {
+        font-size: 1.15rem;
+        margin-bottom: 6px;
+      }
+      .modal-sub {
+        font-size: 0.86rem;
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+      .modal-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .modal-opt {
+        text-align: left;
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--bg-deep);
+        color: var(--text);
+        font-family: var(--font-sans);
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .modal-opt.active {
+        background: var(--primary);
+        color: #fff6e9;
+        border-color: var(--primary);
+      }
+      .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
+
+      /* Grid corrigido para manter todos os inputs alinhados na mesma linha */
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr 1fr 1fr;
+        gap: 12px;
+        align-items: end;
+        margin-bottom: 12px;
+      }
+      @media (max-width: 640px) {
+        .form-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .form-field label {
+        display: block;
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: var(--muted);
+        margin-bottom: 5px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        white-space: nowrap;
+      }
+      .form-field input,
+      .form-field textarea {
+        width: 100%;
+        padding: 9px 11px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--bg-deep);
+        color: var(--text);
+        font-size: 0.9rem;
+        font-family: var(--font-sans);
+        outline: none;
+      }
+      .form-field input[type='date'],
+      .form-field input#impStartDate,
+      .form-field input#impOffDays {
+        font-family: var(--font-code);
+      }
+      .form-field input:focus,
+      .form-field textarea:focus {
+        border-color: var(--primary);
+      }
+      .form-field textarea {
+        min-height: 190px;
+        font-family: var(--font-code);
+        font-size: 0.82rem;
+        line-height: 1.45;
+        resize: vertical;
+      }
+      .template-bar {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        background: var(--bg-deep);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+      }
+      .template-bar span {
+        font-size: 0.82rem;
+        color: var(--muted);
+        flex: 1;
+        min-width: 160px;
+      }
+      .preview-box {
+        margin-top: 10px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px dashed var(--border);
+        background: var(--bg-deep);
+        font-size: 0.84rem;
+        color: var(--muted);
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%) translateY(80px);
+        background: var(--purple);
+        color: #fff6e9;
+        padding: 10px 18px;
+        border-radius: 99px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        opacity: 0;
+        transition: all 0.25s;
+        z-index: 200;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      }
+      .toast.show {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="header-top">
+          <div>
+            <h1>Pós Java + IA — Checklist de Estudos</h1>
+            <p>
+              UNIPDS / Anhanguera • Organização por disciplina, lives e fila
+              corrida inteligente
+            </p>
+          </div>
+          <button class="btn btn-header" id="themeToggle">☀️ Modo claro</button>
+        </div>
+        <div class="header-actions">
+          <a
+            class="btn btn-header"
+            href="https://drive.google.com/drive/folders/1_Wbxf1SOUFRb_luBCyAYP8jK8mMsXwp9"
+            target="_blank"
+            rel="noopener"
+            >📂 Abrir Drive de Lives</a
+          >
+          <button class="btn btn-header" id="openImportModal">
+            ➕ Importar Markdown
+          </button>
+          <button class="btn btn-header" id="exportMdBtn">
+            📋 Exportar Markdown
+          </button>
+          <button class="btn btn-header" id="resetBtn">
+            ↺ Resetar progresso
+          </button>
+        </div>
+      </header>
+
+      <div class="progress-card">
+        <div class="progress-head">
+          <span>Progresso Geral</span>
+          <span id="overallText">0 / 0 (0%)</span>
+        </div>
+        <div class="bar-bg"><div class="bar-fill" id="overallBar"></div></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Buscar aula, live ou tema..."
+          />
+        </div>
+        <button class="btn btn-primary" id="openFilterModal">
+          🎯 Filtrar disciplina: <span id="activeDiscLabel">Todas</span>
+        </button>
+        <div class="status-pills">
+          <button class="pill active" data-status="all">Todos</button>
+          <button class="pill" data-status="pending">Pendentes</button>
+          <button class="pill" data-status="done">Concluídos</button>
+        </div>
+      </div>
+
+      <main id="app"></main>
+    </div>
+
+    <!-- Modal Importar Markdown + Gerador de Cronograma -->
+    <div class="modal-backdrop" id="importModal">
+      <div class="modal modal-lg">
+        <h3>➕ Importar Disciplina via Markdown</h3>
+        <p class="modal-sub">
+          Cole a lista de aulas no formato abaixo (ou baixe o template) e o
+          próprio site calcula a <strong>fila corrida</strong> priorizando
+          <strong>dias úteis com meta maior</strong>.
+        </p>
+
+        <div class="template-bar">
+          <span>Precisa do modelo certinho?</span>
+          <button class="btn" id="fillTemplateBtn" type="button">
+            📄 Preencher exemplo
+          </button>
+          <button class="btn" id="downloadTemplateBtn" type="button">
+            ⬇️ Baixar template .md
+          </button>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="impStartDate">Data inicial</label>
+            <input
+              type="text"
+              id="impStartDate"
+              placeholder="DD/MM/AAAA"
+              maxlength="10"
+            />
+          </div>
+          <div class="form-field">
+            <label for="impWeekdayGoal">Seg–Sex (aulas/dia)</label>
+            <input
+              type="number"
+              id="impWeekdayGoal"
+              min="0"
+              max="20"
+              value="4"
+            />
+          </div>
+          <div class="form-field">
+            <label for="impSatGoal">Sábado (aulas/dia)</label>
+            <input type="number" id="impSatGoal" min="0" max="20" value="2" />
+          </div>
+          <div class="form-field">
+            <label for="impSunGoal">Domingo (aulas/dia)</label>
+            <input type="number" id="impSunGoal" min="0" max="20" value="1" />
+          </div>
+        </div>
+
+        <div class="form-field" style="margin-bottom: 12px">
+          <label for="impOffDays"
+            >Feriados / dias de folga (opcional — ex.: 25/01/2027,
+            09/02/2027)</label
+          >
+          <input
+            type="text"
+            id="impOffDays"
+            placeholder="Datas no formato DD/MM/AAAA separadas por vírgula"
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="impMarkdown">Markdown da disciplina</label>
+          <textarea
+            id="impMarkdown"
+            placeholder="# Disciplina 4 — Arquitetura de Sistemas&#10;- [ ] Aula 1&#10;- [ ] Aula 2 (extra)"
+          ></textarea>
+        </div>
+
+        <div class="preview-box" id="impPreview">
+          Preencha ou cole o Markdown para ver a estimativa de dias e data
+          final.
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn" id="closeImportModal" type="button">
+            Cancelar
+          </button>
+          <button class="btn btn-primary" id="saveImportBtn" type="button">
+            ✅ Calcular datas e adicionar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Filtro Disciplina -->
+    <div class="modal-backdrop" id="filterModal">
+      <div class="modal">
+        <h3>Selecionar disciplina</h3>
+        <div class="modal-list" id="filterOptions"></div>
+        <div class="modal-actions">
+          <button class="btn" id="closeFilterModal">Fechar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Reset -->
+    <div class="modal-backdrop" id="resetModal">
+      <div class="modal">
+        <h3>Resetar progresso?</h3>
+        <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 16px">
+          Isso volta todas as marcações padrão (D0, D1 e as 4 primeiras aulas da
+          D2). As disciplinas importadas por você continuarão salvas.
+        </p>
+        <div class="modal-actions">
+          <button class="btn" id="cancelReset">Cancelar</button>
+          <button class="btn btn-danger" id="confirmReset">Resetar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      const STORAGE_KEY = 'pos_java_ia_checklist_v4'
+      const CUSTOM_KEY = 'pos_java_ia_custom_discs_v1'
+      const THEME_KEY = 'pos_java_ia_theme_v2'
+
+      const TEMPLATE_MD = `# Disciplina 4 — Arquitetura de Sistemas
+
+- [ ] Introdução à Arquitetura de Sistemas
+- [ ] Princípios SOLID na Prática
+- [ ] Clean Architecture — Conceitos e Camadas
+- [ ] Hexagonal Architecture (Ports & Adapters)
+- [ ] Design Patterns Criacionais
+- [ ] Design Patterns Estruturais
+- [ ] Design Patterns Comportamentais
+- [ ] Event-Driven Architecture com Mensageria
+- [ ] Microsserviços vs Monolito Modular
+- [ ] Extra: Estudo de Caso Real (extra)
+`
+
+      const BASE_DATA = [
+        {
+          id: 'lives',
+          short: 'Lives',
+          title: 'Ambientação & Lives',
+          subtitle:
+            '24 lives organizadas por módulo • Drive registrado no topo',
+          items: [
+            {
+              id: 'l1',
+              group: 'Módulo 0 e 1 — Introdução e Fundamentos do Java',
+              title: 'JAVA 24 SEM ENROLAÇÃO: O QUE MUDA PARA VOCÊ?',
+              hint: 'Quando ver: Logo no início, entre o Módulo 0 e o 1.'
+            },
+            {
+              id: 'l2',
+              group: 'Módulo 0 e 1 — Introdução e Fundamentos do Java',
+              title: 'FUNDAMENTOS DO JAVA (DISCIPLINA 1)',
+              hint: 'Quando ver: Durante ou logo após concluir o Módulo 1.'
+            },
+            {
+              id: 'l3',
+              group: 'Módulo 2 — Back-End + IA Corporativa',
+              title: 'JPA NA PRÁTICA',
+              hint: 'Quando ver: Assim que entrar em acesso a dados com Spring Boot.'
+            },
+            {
+              id: 'l4',
+              group: 'Módulo 2 — Back-End + IA Corporativa',
+              title: 'PRATICANDO SPRING DATA JPA',
+              hint: 'Quando ver: Logo após a live anterior, para fixar queries e repositórios.'
+            },
+            {
+              id: 'l5',
+              group: 'Módulo 2 — Back-End + IA Corporativa',
+              title:
+                'CONSTRUA AGENTES DE BAIXA LATÊNCIA COM LANGCHAIN4J: ARQUITETURA, RESILIÊNCIA E ROTEAMENTO MULTI-LLM',
+              hint: 'Quando ver: Na segunda metade do Módulo 2 (IA Corporativa, RAG, agentes e MCP).'
+            },
+            {
+              id: 'l6',
+              group: 'Módulo 3 — Fundamentos de Front-End com React',
+              title: 'FUNDAMENTOS DE FRONT-END COM REACT (DISCIPLINA 3)',
+              hint: 'Quando ver: Durante o Módulo 3, focando na integração com APIs Java.'
+            },
+            {
+              id: 'l7',
+              group: 'Módulo 3 — Fundamentos de Front-End com React',
+              title: 'REVISÃO DAS DISCIPLINAS 1, 2 E 3',
+              hint: 'Quando ver: Ao finalizar o Módulo 3 (revisão geral full-stack).'
+            },
+            {
+              id: 'l8',
+              group: 'Módulo 4 — Arquitetura de Sistemas',
+              title: 'LIVE SOLID ESSENCIAL',
+              hint: 'Quando ver: Logo no começo do Módulo 4, antes ou junto com Design Patterns.'
+            },
+            {
+              id: 'l9',
+              group: 'Módulo 4 — Arquitetura de Sistemas',
+              title: 'INTRODUÇÃO A MENSAGERIA COM RABBITMQ E SPRING',
+              hint: 'Quando ver: Quando abordar Event-Driven Architecture.'
+            },
+            {
+              id: 'l10',
+              group: 'Módulo 4 — Arquitetura de Sistemas',
+              title: 'INTRODUÇÃO AO APACHE CAMEL',
+              hint: 'Quando ver: Início da trilha de integração entre sistemas.'
+            },
+            {
+              id: 'l11',
+              group: 'Módulo 4 — Arquitetura de Sistemas',
+              title: 'APROFUNDANDO NO APACHE CAMEL COM PROFESSORES PERMANENTES',
+              hint: 'Quando ver: Logo em seguida, evoluindo rotas e transformações.'
+            },
+            {
+              id: 'l12',
+              group: 'Módulo 4 — Arquitetura de Sistemas',
+              title: 'APACHE CAMEL NO MUNDO REAL COM PROFESSORES PERMANENTES',
+              hint: 'Quando ver: Para ver padrões aplicados em produção.'
+            },
+            {
+              id: 'l13',
+              group: 'Módulo 5 — Software Design e System Design',
+              title:
+                'APACHE CAMEL: AGGREGATOR E DEAD LETTER CHANNEL COM PROFESSORES PERMANENTES',
+              hint: 'Quando ver: Quando estudar tratamento de falhas, retentativas e DLQ.'
+            },
+            {
+              id: 'l14',
+              group: 'Módulo 5 — Software Design e System Design',
+              title:
+                'RESILIÊNCIA PARA ARQUITETURA ESCALÁVEIS / ALÉM DO CÓDIGO: FERRAMENTAS PARA POTENCIALIZAR O DESENVOLVEDOR',
+              hint: 'Quando ver: Junto aos tópicos de Alta Disponibilidade e Circuit Breakers.'
+            },
+            {
+              id: 'l15',
+              group: 'Módulo 5 — Software Design e System Design',
+              title:
+                'SDD NA PRÁTICA: COMO TRANSFORMAR UMA ESPECIFICAÇÃO EM CÓDIGO COM IA',
+              hint: 'Quando ver: Na etapa de design de software com Spec-Driven Development.'
+            },
+            {
+              id: 'l16',
+              group: 'Módulo 5 — Software Design e System Design',
+              title:
+                'SDD NA PRÁTICA - ALÉM DO MARKDOWN: ESPECIFICAÇÕES COMO CÓDIGO COM MAXIMILLIAN ARRUDA',
+              hint: 'Quando ver: Logo após a primeira live de SDD, aprofundando especificações como código.'
+            },
+            {
+              id: 'l17',
+              group: 'Módulo 5 — Software Design e System Design',
+              title:
+                'CLOUD AGENTS: COMO DELEGAR MAIS E EXECUTAR MENOS COM PROFESSORES PERMANENTES',
+              hint: 'Quando ver: Logo após as lives de SDD, conectando automação e agentes.'
+            },
+            {
+              id: 'l18',
+              group: 'Módulo 7 — Infraestrutura e Cloud Computing',
+              title: 'DOCKER',
+              hint: 'Quando ver: Logo no início do Módulo 7 (imagens e containers).'
+            },
+            {
+              id: 'l19',
+              group: 'Módulo 7 — Infraestrutura e Cloud Computing',
+              title:
+                'CONSTRUINDO APLICAÇÕES CLOUD NATIVE COM JAVA E KUBERNETES: UMA AVENTURA COM LIVE CODING',
+              hint: 'Quando ver: Na segunda metade do Módulo 7, após Pods, Deployments e Services.'
+            },
+            {
+              id: 'l20',
+              group: 'Módulo 9 — Testes Automatizados e Qualidade de Código',
+              title: 'REFATORAÇÃO',
+              hint: 'Quando ver: No começo do Módulo 9.'
+            },
+            {
+              id: 'l21',
+              group: 'Módulo 9 — Testes Automatizados e Qualidade de Código',
+              title: 'TESTES AUTOMATIZADOS COM EFICÁCIA',
+              hint: 'Quando ver: Junto com aulas de testes unitários (JUnit, Mockito, AssertJ).'
+            },
+            {
+              id: 'l22',
+              group: 'Módulo 9 — Testes Automatizados e Qualidade de Código',
+              title: 'LIVE MENSAL - PRATICANDO TESTES E REFATORAÇÃO',
+              hint: 'Quando ver: Na sequência, praticando refatoração com segurança.'
+            },
+            {
+              id: 'l23',
+              group: 'Módulo 9 — Testes Automatizados e Qualidade de Código',
+              title: 'TESTES DE INTEGRAÇÃO COM SPRING DATA JPA',
+              hint: 'Quando ver: No fechamento do Módulo 9, combinando com Testcontainers.'
+            },
+            {
+              id: 'l24',
+              group: 'Extras / Temas Gerais de IA (Opcional)',
+              title:
+                'DOS BASTIDORES À GERAÇÃO DE VIDEOS E IMAGENS COM IA COM WELL E AURELIO',
+              hint: 'Opcional — ótima para assistir quando quiser dar uma pausa do técnico ou explorar IA multimídia.'
+            }
+          ]
+        },
+        {
+          id: 'd0',
+          short: 'Disciplina 0',
+          title: 'Disciplina 0 — Introdução ao Java',
+          subtitle: '19 aulas • Concluída',
+          defaultCollapsed: true,
+          items: [
+            '1 - O que é Java?',
+            '2 - JVM, JSR e JEP',
+            '3 - Variáveis, Operadores e Condicionais',
+            '4 - Arrays e Laços de Repetição',
+            '5 - Classes, Atributos e Objetos',
+            '6 - Métodos e Construtores',
+            '7 - Arrays de Objetos, Composição e Enums',
+            '8 - IntelliJ IDE e Debug',
+            '9 - Organizando em arquivos e Herança',
+            '10 - Pacotes, Modificadores de Acesso, Getters e Setters',
+            '11 - Protected',
+            '12 - String',
+            '13 - Imutabilidade, StringBuilder e Final',
+            '14 - Praticando com arquivo CSV',
+            '15 - Praticando com arquivo JSON',
+            '16 - Refatoração e Interfaces',
+            '17 - Classes Abstratas e Static',
+            '18 - Object, Classes Wrapper e Javadoc',
+            '19 - JARs e Exceptions'
+          ].map((t, i) => ({
+            id: `d0_${i + 1}`,
+            group: 'Aulas',
+            title: t,
+            defaultDone: true
+          }))
+        },
+        {
+          id: 'd1',
+          short: 'Disciplina 1',
+          title: 'Disciplina 1 — Fundamentos do Java',
+          subtitle: '37 itens • Concluída',
+          defaultCollapsed: true,
+          items: [
+            '1 - Por que Java?',
+            '2 - Princípios de Orientação a Objetos',
+            '3 - Estruturas de Dados',
+            '4 - APIs Essenciais do Java',
+            '5 - Manipulação de Arquivos e Entrada/Saída (I/O)',
+            '6 - Tratamento de Erros e Exceções',
+            '7 - Streams',
+            '8 - Configuração do ambiente de desenvolvimento no IntelliJ IDEA e Eclipse',
+            '9 - Maven para gestão de dependências',
+            '10 - Introdução ao Gradle',
+            '11 - Aprofundando em Coleções - Parte 1',
+            '12 - Aprofundando em Coleções - Parte 2',
+            '13 - Aprofundando em Coleções - Parte 3',
+            '14 - Networking - Parte 1',
+            '15 - Networking - Parte 2',
+            'Extra: Podcast - Inteligência Artificial (IA)',
+            '16 - Networking - Parte 3',
+            '17 - Concurrency - Parte 1',
+            '18 - Concurrency - Parte 2',
+            '19 - Concurrency - Parte 3',
+            '20 - Concurrency - Parte 4',
+            '21 - JDBC - Parte 1',
+            '22 - JDBC - Parte 2',
+            '23 - Logging',
+            '24 - Internacionalização (i18n)',
+            '25 - Serialização',
+            'Projeto Prático - Apresentação',
+            'Projeto Prático - Resolução Tarefa 01',
+            'Projeto Prático - Resolução Tarefa 02',
+            'Projeto Prático - Resolução Tarefa 03',
+            'Projeto Prático - Resolução Tarefa 04',
+            'Projeto Prático - Resolução Tarefa 05',
+            'Projeto Prático - Resolução Tarefa 06',
+            'Projeto Prático - Resolução Tarefa 07',
+            'Projeto Prático - Resolução Tarefa 08',
+            'Projeto Prático - Resolução Tarefa 09',
+            'Projeto Prático - Resolução Tarefa 10'
+          ].map((t, i) => ({
+            id: `d1_${i + 1}`,
+            group: t.startsWith('Projeto Prático')
+              ? 'Projeto Prático'
+              : 'Aulas',
+            title: t,
+            defaultDone: true
+          }))
+        },
+        {
+          id: 'd2',
+          short: 'Disciplina 2',
+          title: 'Disciplina 2 — Desenvolvimento de Aplicações Backend',
+          subtitle:
+            'Quarkus, Spring Boot, Kafka e IA Corporativa com LangChain4j',
+          items: [
+            {
+              id: 'd2_1',
+              group: 'Quarkus (Início)',
+              title:
+                'Quarkus - Introdução ao Quarkus, Cloud Native e Kubernetes Native',
+              defaultDone: true
+            },
+            {
+              id: 'd2_2',
+              group: 'Quarkus (Início)',
+              title: 'Quarkus - Configuração de Projetos e Extensões',
+              defaultDone: true
+            },
+            {
+              id: 'd2_3',
+              group: 'Quarkus (Início)',
+              title: 'Quarkus - GraalVM - Overview',
+              defaultDone: true
+            },
+            {
+              id: 'd2_4',
+              group: 'Quarkus (Início)',
+              title: 'Quarkus - Compilação Nativa',
+              defaultDone: true
+            },
+            {
+              id: 'd2_5',
+              group: 'Bônus Natal (24–25/12) ou Sáb, 26/12',
+              title: 'Quarkus - Desenvolvimento e Consumo de APIs REST',
+              tag: 'Bônus Natal'
+            },
+            {
+              id: 'd2_6',
+              group: 'Sáb, 26/12',
+              title: 'Quarkus - Uso da API Fault Tolerance'
+            },
+            {
+              id: 'd2_7',
+              group: 'Dom, 27/12 (noite)',
+              title: 'Quarkus - Persistência de Dados com Panache'
+            },
+            {
+              id: 'd2_8',
+              group: 'Seg, 28/12',
+              title: 'Quarkus - Autenticação e Segurança com JWT e RBAC'
+            },
+            {
+              id: 'd2_9',
+              group: 'Seg, 28/12',
+              title: 'Quarkus - Observabilidade com OpenTelemetry'
+            },
+            {
+              id: 'd2_10',
+              group: 'Seg, 28/12',
+              title: 'Spring - Introdução e Configuração do Projeto'
+            },
+            {
+              id: 'd2_11',
+              group: 'Seg, 28/12',
+              title: 'Spring - Criação de APIs Rest'
+            },
+            {
+              id: 'd2_12',
+              group: 'Ter, 29/12',
+              title: 'Spring - Arquitetura Multicamadas e Documentação'
+            },
+            {
+              id: 'd2_13',
+              group: 'Ter, 29/12',
+              title: 'Spring - Integração com JPA'
+            },
+            {
+              id: 'd2_14',
+              group: 'Ter, 29/12',
+              title:
+                'Spring - JPA - Services, Query By Method Name e conclusão da API'
+            },
+            {
+              id: 'd2_15',
+              group: 'Ter, 29/12',
+              title: 'Spring - Controle Transacional'
+            },
+            {
+              id: 'd2_16',
+              group: 'Qua, 30/12',
+              title: 'Spring - Autenticação com JWT e Oauth'
+            },
+            {
+              id: 'd2_17',
+              group: 'Qua, 30/12',
+              title: 'Spring - Geração de Token / Login + Oauth'
+            },
+            {
+              id: 'd2_18',
+              group: 'Qua, 30/12',
+              title: 'Spring - Exemplo de OAuth2 com Google'
+            },
+            { id: 'd2_19', group: 'Qua, 30/12', title: 'Spring - WebFlux' },
+            {
+              id: 'd2_20',
+              group: 'Bônus Ano Novo (31/12–01/01) ou Sáb, 02/01',
+              title: 'Kafka e Quarkus - O que é Mensageria?',
+              tag: 'Bônus Ano Novo'
+            },
+            {
+              id: 'd2_21',
+              group: 'Sáb, 02/01',
+              title: 'Kafka e Quarkus - Fundamentos de Kafka'
+            },
+            {
+              id: 'd2_22',
+              group: 'Dom, 03/01 (noite)',
+              title:
+                'Kafka e Quarkus - Consumidor com Quarkus Reactive Messaging'
+            },
+            {
+              id: 'd2_23',
+              group: 'Seg, 04/01',
+              title: 'Kafka e Quarkus - Produtor com Quarkus Reactive Messaging'
+            },
+            {
+              id: 'd2_24',
+              group: 'Seg, 04/01',
+              title: 'Kafka e Quarkus - Resolução da Atividade Prática'
+            },
+            {
+              id: 'd2_25',
+              group: 'Seg, 04/01',
+              title:
+                'Extra: Fullstack, Backend, Frontend: diferenças, salários e mercado',
+              tag: 'Extra'
+            },
+            {
+              id: 'd2_26',
+              group: 'Seg, 04/01',
+              title:
+                'IA Corporativa com Java e Langchain4j - Produtividade com Ferramentas de IA para Desenvolvedores'
+            },
+            {
+              id: 'd2_27',
+              group: 'Ter, 05/01',
+              title:
+                'IA Corporativa com Java e Langchain4j - Overview e Fundamentos'
+            },
+            {
+              id: 'd2_28',
+              group: 'Ter, 05/01',
+              title:
+                'IA Corporativa com Java e Langchain4j - Como um LLM "Pensa" e o Papel do Langchain4j'
+            },
+            {
+              id: 'd2_29',
+              group: 'Ter, 05/01',
+              title:
+                'IA Corporativa com Java e Langchain4j - Construindo seu Primeiro AI Service'
+            },
+            {
+              id: 'd2_30',
+              group: 'Ter, 05/01',
+              title:
+                'IA Corporativa com Java e Langchain4j - Porque RAG? Arquitetura de um Pipeline de Conhecimento'
+            },
+            {
+              id: 'd2_31',
+              group: 'Qua, 06/01',
+              title:
+                'IA Corporativa com Java e Langchain4j - Ingestão de Dados com EasyRAG'
+            },
+            {
+              id: 'd2_32',
+              group: 'Qua, 06/01',
+              title: 'IA Corporativa com Java e Langchain4j - Vector Database'
+            },
+            {
+              id: 'd2_33',
+              group: 'Qua, 06/01',
+              title:
+                'IA Corporativa com Java e Langchain4j - RAG com Vector Database na Prática'
+            },
+            {
+              id: 'd2_34',
+              group: 'Qua, 06/01',
+              title:
+                'IA Corporativa com Java e Langchain4j - De Chatbots a Agentes Autônomos'
+            },
+            {
+              id: 'd2_35',
+              group: 'Qui, 07/01',
+              title:
+                'IA Corporativa com Java e Langchain4j - Capacidades de Agentes com Tools'
+            },
+            {
+              id: 'd2_36',
+              group: 'Qui, 07/01',
+              title:
+                'IA Corporativa com Java e Langchain4j - Conectando Tools e Gerenciando Memória'
+            },
+            {
+              id: 'd2_37',
+              group: 'Qui, 07/01',
+              title:
+                'IA Corporativa com Java e Langchain4j - Gerenciamento de Estado e Validação'
+            },
+            {
+              id: 'd2_38',
+              group: 'Qui, 07/01',
+              title:
+                'IA Corporativa com Java e Langchain4j - Model Context Protocol (MCP): Teoria e Arquitetura'
+            },
+            {
+              id: 'd2_39',
+              group: 'Sex, 08/01 (fecha Disciplina 2)',
+              title:
+                'IA Corporativa com Java e Langchain4j - Criando MCP Server'
+            },
+            {
+              id: 'd2_40',
+              group: 'Sex, 08/01 (fecha Disciplina 2)',
+              title:
+                'IA Corporativa com Java e Langchain4j - Conectando e Integrando o MCP Client'
+            },
+            {
+              id: 'd2_41',
+              group: 'Sex, 08/01 (fecha Disciplina 2)',
+              title:
+                'IA Corporativa com Java e Langchain4j - Novos Vetores de Ataque e Guardrails'
+            },
+            {
+              id: 'd2_42',
+              group: 'Sex, 08/01 (fecha Disciplina 2)',
+              title:
+                'IA Corporativa com Java e Langchain4j - (última aula da lista)'
+            }
+          ]
+        },
+        {
+          id: 'd3',
+          short: 'Disciplina 3',
+          title: 'Disciplina 3 — Fundamentos de Front-End com React',
+          subtitle: 'Cronograma sugerido: 09/01 a 15/01',
+          items: [
+            {
+              id: 'd3_1',
+              group: 'Sáb, 09/01',
+              title: 'Introdução ao Front-End Moderno'
+            },
+            {
+              id: 'd3_2',
+              group: 'Sáb, 09/01',
+              title: 'Primeiros Passos com React (Parte 1)'
+            },
+            {
+              id: 'd3_3',
+              group: 'Dom, 10/01 (noite)',
+              title: 'Primeiros Passos com React (Parte 2)'
+            },
+            {
+              id: 'd3_4',
+              group: 'Seg, 11/01',
+              title: 'Primeiros Passos com React (Parte 3)'
+            },
+            {
+              id: 'd3_5',
+              group: 'Seg, 11/01',
+              title: 'Primeiros Passos com React (Parte 4)'
+            },
+            {
+              id: 'd3_6',
+              group: 'Seg, 11/01',
+              title: 'Comunicação com APIs (Parte 1)'
+            },
+            {
+              id: 'd3_7',
+              group: 'Seg, 11/01',
+              title: 'Comunicação com APIs (Parte 2)'
+            },
+            {
+              id: 'd3_8',
+              group: 'Ter, 12/01',
+              title: 'Autenticação (Parte 1)'
+            },
+            {
+              id: 'd3_9',
+              group: 'Ter, 12/01',
+              title: 'Autenticação (Parte 2)'
+            },
+            {
+              id: 'd3_10',
+              group: 'Ter, 12/01',
+              title: 'Autenticação (Parte 3)'
+            },
+            {
+              id: 'd3_11',
+              group: 'Ter, 12/01',
+              title: 'Autenticação (Parte 4)'
+            },
+            {
+              id: 'd3_12',
+              group: 'Qua, 13/01',
+              title: 'Autenticação (Parte 5)'
+            },
+            {
+              id: 'd3_13',
+              group: 'Qua, 13/01',
+              title: 'Projeto Guiado: Mini App Completo (Parte 1)'
+            },
+            {
+              id: 'd3_14',
+              group: 'Qua, 13/01',
+              title: 'Projeto Guiado: Mini App Completo (Parte 2)'
+            },
+            {
+              id: 'd3_15',
+              group: 'Qua, 13/01',
+              title: 'Projeto Guiado: Mini App Completo (Parte 3)'
+            },
+            {
+              id: 'd3_16',
+              group: 'Qui, 14/01',
+              title: 'Projeto Guiado: Mini App Completo (Parte 4)'
+            },
+            {
+              id: 'd3_17',
+              group: 'Qui, 14/01',
+              title: 'Projeto Guiado: Mini App Completo (Parte 5)'
+            },
+            {
+              id: 'd3_18',
+              group: 'Qui, 14/01',
+              title: 'Projeto Guiado: Mini App Completo (Parte 6)'
+            },
+            {
+              id: 'd3_19',
+              group: 'Qui, 14/01',
+              title: 'Projeto Guiado: Mini App Completo (Parte 7)'
+            },
+            {
+              id: 'd3_20',
+              group: 'Sex, 15/01 (fecha Disciplina 3)',
+              title: 'Projeto Guiado: Mini App Completo (Parte 8)'
+            },
+            {
+              id: 'd3_21',
+              group: 'Sex, 15/01 (fecha Disciplina 3)',
+              title: 'Entrevistas Técnicas e Desafios Reais (Parte 1)'
+            },
+            {
+              id: 'd3_22',
+              group: 'Sex, 15/01 (fecha Disciplina 3)',
+              title: 'Entrevistas Técnicas e Desafios Reais (Parte 2)'
+            },
+            {
+              id: 'd3_23',
+              group: 'Sex, 15/01 (fecha Disciplina 3)',
+              title: 'Entrevistas Técnicas e Desafios Reais (Parte 3)'
+            },
+            {
+              id: 'd3_24',
+              group: 'Sex, 15/01 (fecha Disciplina 3)',
+              title: 'Entrevistas Técnicas e Desafios Reais (Parte 4)'
+            },
+            {
+              id: 'd3_25',
+              group: 'Sex, 15/01 (fecha Disciplina 3)',
+              title: 'Extra - Roadmap de Estudos',
+              tag: 'Extra'
+            }
+          ]
+        }
+      ]
+
+      const UPCOMING = [
+        { title: '4 - Arquitetura de Sistemas', when: 'Libera em janeiro' },
+        {
+          title: '5 - Software Design e System Design',
+          when: 'Dia 10/11 do mês'
+        },
+        {
+          title: '6 - Concorrência e Multithreading em Java',
+          when: 'Dia 10/11 do mês'
+        },
+        {
+          title:
+            '7 - Infraestrutura e Cloud Computing com Docker, Kubernetes e AWS',
+          when: 'Dia 10/11 do mês'
+        },
+        {
+          title: '8 - Bancos de Dados Relacionais e NoSQL',
+          when: 'Dia 10/11 do mês'
+        },
+        {
+          title: '9 - Testes Automatizados e Qualidade de Código',
+          when: 'Dia 10/11 do mês'
+        },
+        {
+          title: '10 - Como Atrair as Melhores Vagas do Mercado',
+          when: 'Dia 10/11 do mês'
+        },
+        {
+          title: '11 - Como Passar em Qualquer Entrevista Técnica',
+          when: 'Dia 10/11 do mês'
+        }
+      ]
+
+      let customDiscs = (() => {
+        try {
+          const saved = localStorage.getItem(CUSTOM_KEY)
+          return saved ? JSON.parse(saved) : []
+        } catch {
+          return []
+        }
+      })()
+
+      function getAllData() {
+        return [...BASE_DATA, ...customDiscs]
+      }
+
+      function getDefaultState() {
+        const s = {}
+        BASE_DATA.forEach(d =>
+          d.items.forEach(i => {
+            if (i.defaultDone) s[i.id] = true
+          })
+        )
+        return s
+      }
+
+      let state = (() => {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY)
+          return saved ? JSON.parse(saved) : getDefaultState()
+        } catch {
+          return getDefaultState()
+        }
+      })()
+
+      let collapsed = {}
+      BASE_DATA.forEach(d => {
+        if (d.defaultCollapsed) collapsed[d.id] = true
+      })
+
+      let activeDisc = 'all'
+      let activeStatus = 'all'
+      let searchTerm = ''
+
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+      }
+
+      function saveCustomDiscs() {
+        localStorage.setItem(CUSTOM_KEY, JSON.stringify(customDiscs))
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast')
+        t.textContent = msg
+        t.classList.add('show')
+        setTimeout(() => t.classList.remove('show'), 2400)
+      }
+
+      // ---- Parser de Markdown + Gerador de Fila Corrida (DD/MM/AAAA) ----
+      const DAY_NAMES = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
+
+      function formatDateBR(dateObj) {
+        const dow = DAY_NAMES[dateObj.getDay()]
+        const dd = String(dateObj.getDate()).padStart(2, '0')
+        const mm = String(dateObj.getMonth() + 1).padStart(2, '0')
+        return `${dow}, ${dd}/${mm}`
+      }
+
+      function toISODate(dateObj) {
+        const y = dateObj.getFullYear()
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0')
+        const d = String(dateObj.getDate()).padStart(2, '0')
+        return `${y}-${m}-${d}`
+      }
+
+      function parseDataBR(str) {
+        if (!str) return null
+        const clean = str.trim()
+        // Suporta DD/MM/AAAA
+        const mBR = clean.match(/^(\d{2})\/(\d{2})\/(\d{4})$/)
+        if (mBR) {
+          const dia = Number(mBR[1])
+          const mes = Number(mBR[2])
+          const ano = Number(mBR[3])
+          const dt = new Date(ano, mes - 1, dia, 12, 0, 0)
+          if (
+            dt.getFullYear() === ano &&
+            dt.getMonth() === mes - 1 &&
+            dt.getDate() === dia
+          ) {
+            return dt
+          }
+          return null
+        }
+        // Fallback caso alguém cole AAAA-MM-DD
+        const mISO = clean.match(/^(\d{4})-(\d{2})-(\d{2})$/)
+        if (mISO) {
+          const ano = Number(mISO[1])
+          const mes = Number(mISO[2])
+          const dia = Number(mISO[3])
+          const dt = new Date(ano, mes - 1, dia, 12, 0, 0)
+          if (
+            dt.getFullYear() === ano &&
+            dt.getMonth() === mes - 1 &&
+            dt.getDate() === dia
+          ) {
+            return dt
+          }
+        }
+        return null
+      }
+
+      function parseMarkdownDiscipline(md) {
+        const lines = md.split(/\r?\n/)
+        let title = 'Nova Disciplina'
+        const rawItems = []
+        const seen = new Set()
+
+        for (const rawLine of lines) {
+          const line = rawLine.trim()
+          if (!line) continue
+
+          if (line.startsWith('# ') && title === 'Nova Disciplina') {
+            title = line.slice(2).trim()
+            continue
+          }
+
+          const cbMatch = line.match(/^[-*]\s*\[( |x|X)\]\s+(.+)$/)
+          if (cbMatch) {
+            const isDone = cbMatch[1].toLowerCase() === 'x'
+            let itemTitle = cbMatch[2].trim()
+            let tag = ''
+
+            if (/\((?:extra|b[ôo]nus|opcional)\)/i.test(itemTitle)) {
+              const m = itemTitle.match(/\((extra|b[ôo]nus|opcional)\)/i)
+              tag = m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase()
+              itemTitle = itemTitle.replace(m[0], '').trim()
+            }
+
+            const norm = itemTitle.toLowerCase().replace(/\s+/g, ' ')
+            if (seen.has(norm)) continue
+            seen.add(norm)
+
+            rawItems.push({ title: itemTitle, isDone, tag })
+          }
+        }
+
+        return { title, rawItems }
+      }
+
+      function scheduleItems(
+        rawItems,
+        startDateStr,
+        weekdayGoal,
+        satGoal,
+        sunGoal,
+        offDaysSet
+      ) {
+        const pending = rawItems.filter(i => !i.isDone)
+        const done = rawItems.filter(i => i.isDone)
+
+        const scheduled = []
+        const parsedStart = parseDataBR(startDateStr)
+        let cursor = parsedStart ? new Date(parsedStart) : new Date()
+        let remainingToday = 0
+        let currentLabel = ''
+        let firstDate = null
+        let lastDate = null
+
+        function nextValidDay() {
+          for (let guard = 0; guard < 3650; guard++) {
+            const iso = toISODate(cursor)
+            const dow = cursor.getDay()
+            let goal = dow === 0 ? sunGoal : dow === 6 ? satGoal : weekdayGoal
+            if (offDaysSet.has(iso)) goal = 0
+
+            if (goal > 0) {
+              const label = formatDateBR(cursor)
+              const chosenDate = new Date(cursor)
+              cursor.setDate(cursor.getDate() + 1)
+              return { label, goal, chosenDate }
+            }
+            cursor.setDate(cursor.getDate() + 1)
+          }
+          return { label: 'Sem data', goal: 999, chosenDate: new Date() }
+        }
+
+        const discId = 'custom_' + Date.now()
+        let idx = 1
+
+        for (const item of pending) {
+          if (remainingToday <= 0) {
+            const slot = nextValidDay()
+            currentLabel = slot.label
+            remainingToday = slot.goal
+            if (!firstDate) firstDate = slot.chosenDate
+            lastDate = slot.chosenDate
+          }
+          scheduled.push({
+            id: `${discId}_${idx++}`,
+            group: `${currentLabel}`,
+            title: item.title,
+            tag: item.tag || ''
+          })
+          remainingToday--
+        }
+
+        for (const item of done) {
+          scheduled.push({
+            id: `${discId}_${idx++}`,
+            group: 'Concluídas na importação',
+            title: item.title,
+            tag: item.tag || '',
+            defaultDone: true
+          })
+        }
+
+        const totalDays =
+          firstDate && lastDate
+            ? Math.round((lastDate - firstDate) / 86400000) + 1
+            : 0
+
+        return {
+          discId,
+          scheduled,
+          firstDate,
+          lastDate,
+          totalDays,
+          pendingCount: pending.length,
+          doneCount: done.length
+        }
+      }
+
+      function getOffDaysSet() {
+        const txt = document.getElementById('impOffDays').value || ''
+        const set = new Set()
+        txt
+          .split(/[,\s;]+/)
+          .map(s => s.trim())
+          .filter(Boolean)
+          .forEach(s => {
+            const dt = parseDataBR(s)
+            if (dt) set.add(toISODate(dt))
+          })
+        return set
+      }
+
+      function updateImportPreview() {
+        const md = document.getElementById('impMarkdown').value
+        const box = document.getElementById('impPreview')
+        const { title, rawItems } = parseMarkdownDiscipline(md)
+        if (!rawItems.length) {
+          box.textContent =
+            'Cole pelo menos uma linha no formato `- [ ] Nome da aula` para calcular o cronograma.'
+          return
+        }
+        const start = document.getElementById('impStartDate').value
+        if (start && !parseDataBR(start)) {
+          box.textContent =
+            'Data inicial inválida. Use o formato DD/MM/AAAA (ex.: 16/01/2027).'
+          return
+        }
+        const wd = Math.max(
+          0,
+          parseInt(document.getElementById('impWeekdayGoal').value || '4', 10)
+        )
+        const sat = Math.max(
+          0,
+          parseInt(document.getElementById('impSatGoal').value || '2', 10)
+        )
+        const sun = Math.max(
+          0,
+          parseInt(document.getElementById('impSunGoal').value || '1', 10)
+        )
+        if (wd === 0 && sat === 0 && sun === 0) {
+          box.textContent =
+            'Defina pelo menos 1 aula/dia em algum dia da semana.'
+          return
+        }
+        const res = scheduleItems(
+          rawItems,
+          start,
+          wd,
+          sat,
+          sun,
+          getOffDaysSet()
+        )
+        const startFmt = res.firstDate ? formatDateBR(res.firstDate) : '-'
+        const endFmt = res.lastDate ? formatDateBR(res.lastDate) : '-'
+        box.innerHTML = `<strong>${title}</strong>: ${res.pendingCount} pendente(s), ${res.doneCount} concluída(s) • Previsão: <strong>${startFmt}</strong> até <strong>${endFmt}</strong> (${res.totalDays} dia(s) corridos).`
+      }
+
+      function renderFilterOptions() {
+        const box = document.getElementById('filterOptions')
+        box.innerHTML = ''
+        const allData = getAllData()
+        const opts = [
+          { id: 'all', label: 'Todas as disciplinas' },
+          ...allData.map(d => ({ id: d.id, label: d.title })),
+          { id: 'upcoming', label: 'Próximas disciplinas (4 a 11)' }
+        ]
+        opts.forEach(o => {
+          const b = document.createElement('button')
+          b.className = 'modal-opt' + (activeDisc === o.id ? ' active' : '')
+          b.textContent = o.label
+          b.onclick = () => {
+            activeDisc = o.id
+            const found = allData.find(x => x.id === o.id)
+            document.getElementById('activeDiscLabel').textContent =
+              o.id === 'all'
+                ? 'Todas'
+                : o.id === 'upcoming'
+                  ? 'Próximas'
+                  : found
+                    ? found.short
+                    : 'Filtro'
+            document.getElementById('filterModal').classList.remove('open')
+            render()
+          }
+          box.appendChild(b)
+        })
+      }
+
+      function renderItem(item, isDone) {
+        const div = document.createElement('div')
+        div.className = 'item' + (isDone ? ' checked' : '')
+        const cb = document.createElement('input')
+        cb.type = 'checkbox'
+        cb.id = 'cb_' + item.id
+        cb.checked = isDone
+        cb.onchange = () => {
+          if (cb.checked) state[item.id] = true
+          else delete state[item.id]
+          saveState()
+          render()
+        }
+
+        const content = document.createElement('div')
+        content.className = 'item-content'
+        const label = document.createElement('label')
+        label.className = 'item-title'
+        label.htmlFor = cb.id
+        label.textContent = item.title
+        if (item.tag && !isDone) {
+          const tag = document.createElement('span')
+          tag.className = 'tag'
+          tag.textContent = item.tag
+          label.appendChild(tag)
+        }
+        content.appendChild(label)
+
+        if (item.hint) {
+          const h = document.createElement('div')
+          h.className = 'item-hint'
+          h.textContent = item.hint
+          content.appendChild(h)
+        }
+
+        div.appendChild(cb)
+        div.appendChild(content)
+        return div
+      }
+
+      function render() {
+        const allData = getAllData()
+        let totalAll = 0,
+          doneAll = 0
+        allData.forEach(d => {
+          totalAll += d.items.length
+          doneAll += d.items.filter(i => !!state[i.id]).length
+        })
+        const pct = totalAll ? Math.round((doneAll / totalAll) * 100) : 0
+        document.getElementById('overallText').textContent =
+          `${doneAll} / ${totalAll} (${pct}%)`
+        document.getElementById('overallBar').style.width = `${pct}%`
+
+        const app = document.getElementById('app')
+        app.innerHTML = ''
+        const q = searchTerm.trim().toLowerCase()
+        let renderedCount = 0
+
+        if (activeDisc !== 'upcoming') {
+          allData.forEach(d => {
+            if (activeDisc !== 'all' && activeDisc !== d.id) return
+
+            const matched = d.items.filter(i => {
+              const isDone = !!state[i.id]
+              if (activeStatus === 'pending' && isDone) return false
+              if (activeStatus === 'done' && !isDone) return false
+              if (
+                q &&
+                !(
+                  i.title.toLowerCase().includes(q) ||
+                  (i.hint || '').toLowerCase().includes(q) ||
+                  (i.group || '').toLowerCase().includes(q)
+                )
+              )
+                return false
+              return true
+            })
+
+            if (!matched.length && (q || activeStatus !== 'all')) return
+            renderedCount++
+
+            const discDone = d.items.filter(i => !!state[i.id]).length
+            const discTotal = d.items.length
+            const card = document.createElement('section')
+            card.className =
+              'disc-card' + (collapsed[d.id] && !q ? ' collapsed' : '')
+
+            const header = document.createElement('div')
+            header.className = 'disc-header'
+            header.innerHTML = `
+            <div>
+              <div class="disc-title">${d.title}</div>
+              <div class="disc-meta">${d.subtitle}</div>
+            </div>
+            <div class="disc-badge-wrap">
+              ${d.isCustom ? '<span class="disc-badge custom">Importada</span>' : ''}
+              <div class="disc-badge ${discDone === discTotal ? 'done' : ''}">${discDone}/${discTotal} • ${collapsed[d.id] && !q ? 'Abrir ▾' : 'Fechar ▴'}</div>
+            </div>
+          `
+            header.onclick = () => {
+              collapsed[d.id] = !collapsed[d.id]
+              render()
+            }
+            card.appendChild(header)
+
+            const body = document.createElement('div')
+            body.className = 'disc-body'
+
+            if (d.isCustom) {
+              const bar = document.createElement('div')
+              bar.className = 'disc-actions-bar'
+              const delBtn = document.createElement('button')
+              delBtn.className = 'btn btn-danger'
+              delBtn.textContent = '🗑 Remover disciplina'
+              delBtn.onclick = e => {
+                e.stopPropagation()
+                customDiscs = customDiscs.filter(x => x.id !== d.id)
+                d.items.forEach(i => delete state[i.id])
+                saveCustomDiscs()
+                saveState()
+                if (activeDisc === d.id) {
+                  activeDisc = 'all'
+                  document.getElementById('activeDiscLabel').textContent =
+                    'Todas'
+                }
+                render()
+                showToast('Disciplina removida.')
+              }
+              bar.appendChild(delBtn)
+              body.appendChild(bar)
+            }
+
+            const pendingItems = matched.filter(i => !state[i.id])
+            const doneItems = matched.filter(i => !!state[i.id])
+
+            if (pendingItems.length) {
+              const groups = {}
+              pendingItems.forEach(i => {
+                const g = i.group || 'Pendentes'
+                if (!groups[g]) groups[g] = []
+                groups[g].push(i)
+              })
+              Object.entries(groups).forEach(([gName, items]) => {
+                const gt = document.createElement('div')
+                gt.className = 'group-title'
+                gt.textContent = gName
+                body.appendChild(gt)
+                items.forEach(item => body.appendChild(renderItem(item, false)))
+              })
+            }
+
+            if (doneItems.length) {
+              const ct = document.createElement('div')
+              ct.className = 'group-title completed-title'
+              ct.textContent = `Concluídos ✅ (${doneItems.length})`
+              body.appendChild(ct)
+              doneItems.forEach(item =>
+                body.appendChild(renderItem(item, true))
+              )
+            }
+
+            card.appendChild(body)
+            app.appendChild(card)
+          })
+        }
+
+        if (activeDisc === 'all' || activeDisc === 'upcoming') {
+          const upMatched = UPCOMING.filter(
+            u => !q || u.title.toLowerCase().includes(q)
+          )
+          if (upMatched.length && activeStatus !== 'done') {
+            renderedCount++
+            const card = document.createElement('section')
+            card.className = 'disc-card'
+            card.innerHTML = `
+            <div class="disc-header">
+              <div>
+                <div class="disc-title">Próximas Disciplinas (4 a 11)</div>
+                <div class="disc-meta">Liberam todo dia 10 ou 11 do mês</div>
+              </div>
+              <div class="disc-badge">Em breve</div>
+            </div>
+          `
+            const body = document.createElement('div')
+            body.className = 'disc-body'
+            upMatched.forEach(u => {
+              const row = document.createElement('div')
+              row.className = 'upcoming-item'
+              row.innerHTML = `<span>${u.title}</span><span class="tag tag-date">${u.when}</span>`
+              body.appendChild(row)
+            })
+            card.appendChild(body)
+            app.appendChild(card)
+          }
+        }
+
+        if (!renderedCount) {
+          app.innerHTML = `<div class="empty">Nenhum item encontrado com esses filtros.</div>`
+        }
+      }
+
+      // Event listeners
+      document.getElementById('searchInput').addEventListener('input', e => {
+        searchTerm = e.target.value
+        render()
+      })
+
+      document.querySelectorAll('.pill').forEach(p => {
+        p.addEventListener('click', () => {
+          document
+            .querySelectorAll('.pill')
+            .forEach(x => x.classList.remove('active'))
+          p.classList.add('active')
+          activeStatus = p.dataset.status
+          render()
+        })
+      })
+
+      document.getElementById('openFilterModal').onclick = () => {
+        renderFilterOptions()
+        document.getElementById('filterModal').classList.add('open')
+      }
+      document.getElementById('closeFilterModal').onclick = () =>
+        document.getElementById('filterModal').classList.remove('open')
+
+      // Máscara simples DD/MM/AAAA para Data inicial
+      document.getElementById('impStartDate').addEventListener('input', e => {
+        let v = e.target.value.replace(/\D/g, '').slice(0, 8)
+        if (v.length >= 5)
+          v = v.slice(0, 2) + '/' + v.slice(2, 4) + '/' + v.slice(4)
+        else if (v.length >= 3) v = v.slice(0, 2) + '/' + v.slice(2)
+        e.target.value = v
+      })
+
+      // Import Modal events
+      const importModal = document.getElementById('importModal')
+      document.getElementById('openImportModal').onclick = () => {
+        if (!document.getElementById('impStartDate').value) {
+          document.getElementById('impStartDate').value = '16/01/2027'
+        }
+        updateImportPreview()
+        importModal.classList.add('open')
+      }
+      document.getElementById('closeImportModal').onclick = () =>
+        importModal.classList.remove('open')
+      ;[
+        'impStartDate',
+        'impWeekdayGoal',
+        'impSatGoal',
+        'impSunGoal',
+        'impOffDays',
+        'impMarkdown'
+      ].forEach(id => {
+        document
+          .getElementById(id)
+          .addEventListener('input', updateImportPreview)
+      })
+
+      document.getElementById('fillTemplateBtn').onclick = () => {
+        document.getElementById('impMarkdown').value = TEMPLATE_MD
+        updateImportPreview()
+        showToast('Exemplo preenchido! Edite como quiser.')
+      }
+
+      document.getElementById('downloadTemplateBtn').onclick = () => {
+        const blob = new Blob([TEMPLATE_MD], {
+          type: 'text/markdown;charset=utf-8'
+        })
+        const url = URL.createObjectURL(blob)
+        const a = document.createElement('a')
+        a.href = url
+        a.download = 'template-disciplina.md'
+        document.body.appendChild(a)
+        a.click()
+        a.remove()
+        URL.revokeObjectURL(url)
+        showToast('Template .md baixado!')
+      }
+
+      document.getElementById('saveImportBtn').onclick = () => {
+        const md = document.getElementById('impMarkdown').value
+        const { title, rawItems } = parseMarkdownDiscipline(md)
+        if (!rawItems.length) {
+          showToast('Adicione ao menos uma aula com `- [ ] Nome`.')
+          return
+        }
+        const start = document.getElementById('impStartDate').value
+        if (start && !parseDataBR(start)) {
+          showToast('Data inicial inválida. Use DD/MM/AAAA.')
+          return
+        }
+        const wd = Math.max(
+          0,
+          parseInt(document.getElementById('impWeekdayGoal').value || '4', 10)
+        )
+        const sat = Math.max(
+          0,
+          parseInt(document.getElementById('impSatGoal').value || '2', 10)
+        )
+        const sun = Math.max(
+          0,
+          parseInt(document.getElementById('impSunGoal').value || '1', 10)
+        )
+        if (wd === 0 && sat === 0 && sun === 0) {
+          showToast('Defina pelo menos 1 aula/dia.')
+          return
+        }
+
+        const res = scheduleItems(
+          rawItems,
+          start,
+          wd,
+          sat,
+          sun,
+          getOffDaysSet()
+        )
+        const shortName = title.split('—')[0].trim().slice(0, 18)
+        const newDisc = {
+          id: res.discId,
+          short: shortName,
+          title,
+          subtitle: `Importada • Seg–Sex: ${wd}/dia, Sáb: ${sat}/dia, Dom: ${sun}/dia`,
+          isCustom: true,
+          items: res.scheduled
+        }
+
+        res.scheduled.forEach(i => {
+          if (i.defaultDone) state[i.id] = true
+        })
+        customDiscs.push(newDisc)
+        saveCustomDiscs()
+        saveState()
+
+        document.getElementById('impMarkdown').value = ''
+        importModal.classList.remove('open')
+        activeDisc = newDisc.id
+        document.getElementById('activeDiscLabel').textContent = shortName
+        render()
+        showToast(
+          `"${title}" adicionada com ${res.pendingCount} aulas agendadas!`
+        )
+      }
+
+      document.getElementById('resetBtn').onclick = () =>
+        document.getElementById('resetModal').classList.add('open')
+      document.getElementById('cancelReset').onclick = () =>
+        document.getElementById('resetModal').classList.remove('open')
+      document.getElementById('confirmReset').onclick = () => {
+        state = getDefaultState()
+        saveState()
+        document.getElementById('resetModal').classList.remove('open')
+        render()
+        showToast('Progresso resetado!')
+      }
+
+      document.getElementById('exportMdBtn').onclick = async () => {
+        let md = `# Pós Java + IA — Checklist\n\nDrive de Lives: https://drive.google.com/drive/folders/1_Wbxf1SOUFRb_luBCyAYP8jK8mMsXwp9\n\n`
+        getAllData().forEach(d => {
+          md += `## ${d.title}\n`
+          d.items.forEach(i => {
+            md += `- [${state[i.id] ? 'x' : ' '}] ${i.title}\n`
+          })
+          md += `\n`
+        })
+        try {
+          await navigator.clipboard.writeText(md)
+          showToast('Markdown copiado para a área de transferência!')
+        } catch {
+          showToast('Não foi possível copiar automaticamente.')
+        }
+      }
+
+      // Theme toggle (Dark Mode como padrão)
+      const themeBtn = document.getElementById('themeToggle')
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme)
+        themeBtn.textContent =
+          theme === 'dark' ? '☀️ Modo claro' : '🌙 Modo escuro'
+        localStorage.setItem(THEME_KEY, theme)
+      }
+      applyTheme(localStorage.getItem(THEME_KEY) || 'dark')
+      themeBtn.onclick = () => {
+        const curr = document.documentElement.getAttribute('data-theme')
+        applyTheme(curr === 'dark' ? 'light' : 'dark')
+      }
+
+      render()
+    </script>
+  </body>
+</html>
