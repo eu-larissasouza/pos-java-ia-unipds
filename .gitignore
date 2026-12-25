@@ -1,16 +1,17 @@
 # IDEs
-.idea/
-.vscode/
+/.idea/
+/.vscode/
 *.iml
 *.ipr
 *.iws
 
 # Artefatos de compilação e build
-out/
-target/
-build/
-.gradle/
-bin/
+/out/
+/target/
+/build/
+/.gradle/
+/bin/
+/.mvn/
 
 # Logs e arquivos temporários
 *.log
