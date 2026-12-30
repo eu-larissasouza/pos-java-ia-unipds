@@ -965,7 +965,6 @@
           short: 'Disciplina 0',
           title: 'Disciplina 0 — Introdução ao Java',
           subtitle: '19 aulas • Concluída',
-          defaultCollapsed: true,
           items: [
             '1 - O que é Java?',
             '2 - JVM, JSR e JEP',
@@ -998,7 +997,6 @@
           short: 'Disciplina 1',
           title: 'Disciplina 1 — Fundamentos do Java',
           subtitle: '37 itens • Concluída',
-          defaultCollapsed: true,
           items: [
             '1 - Por que Java?',
             '2 - Princípios de Orientação a Objetos',
@@ -1489,9 +1487,13 @@
         }
       })()
 
-      let collapsed = {}
-      BASE_DATA.forEach(d => {
-        if (d.defaultCollapsed) collapsed[d.id] = true
+      let collapsed = { upcoming: true }
+      getAllData().forEach(d => {
+        const doneCount = d.items.filter(item => !!state[item.id]).length
+        collapsed[d.id] =
+          d.id === 'lives' ||
+          doneCount === 0 ||
+          doneCount === d.items.length
       })
 
       let activeDisc = 'all'
@@ -1951,16 +1953,24 @@
           if (upMatched.length && activeStatus !== 'done') {
             renderedCount++
             const card = document.createElement('section')
-            card.className = 'disc-card'
-            card.innerHTML = `
-            <div class="disc-header">
+            card.className =
+              'disc-card' + (collapsed.upcoming && !q ? ' collapsed' : '')
+            const header = document.createElement('div')
+            header.className = 'disc-header'
+            header.innerHTML = `
               <div>
                 <div class="disc-title">Próximas Disciplinas (4 a 11)</div>
                 <div class="disc-meta">Datas previstas de liberação</div>
               </div>
-              <div class="disc-badge">Em breve</div>
-            </div>
-          `
+              <div class="disc-badge">
+                ${collapsed.upcoming && !q ? 'Abrir ▾' : 'Fechar ▴'}
+              </div>
+            `
+            header.onclick = () => {
+              collapsed.upcoming = !collapsed.upcoming
+              render()
+            }
+            card.appendChild(header)
             const body = document.createElement('div')
             body.className = 'disc-body'
             upMatched.forEach(u => {
