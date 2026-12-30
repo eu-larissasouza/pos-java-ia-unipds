@@ -87,3 +87,32 @@
 * **Closed-world assumption:** Como a análise é estática, reflexão dinâmica, proxies, carregamento de recursos ou serialização fora do mapeado exigem configuração/metadados de alcançabilidade (*reachability metadata*) — às vezes gerados/ajustados via testes de integração ou agentes de coleta.
 * **Custo de build e CI/CD:** Compilação nativa consome bastante CPU/RAM e demora bem mais que um build JVM; em pipelines, costuma fazer sentido gerar o binário no container/runner da arquitetura alvo (ex.: Linux x86_64/ARM64) e rodar testes nativos antes de promover.
 * **Throughput sustentado vs. *cold start*:** Para serviços longos com pico contínuo de CPU e *heap* grande, a JVM com JIT/GCs modernos costuma entregar teto de throughput melhor e observabilidade mais madura.
+
+
+## 5. Quarkus: Desenvolvimento e Consumo de APIs REST
+
+* **O que resolve:** Expor endpoints REST (porta de entrada da aplicação) e consumir APIs externas de forma padronizada, aproveitando a base reativa do ecossistema Quarkus.
+
+### A. Fundamentos REST e Mapeamento CRUD
+* **REST & Endpoints:** Estilo arquitetural que define modelo de design, restrições e distribuição de dados na web; cada *endpoint* é uma URL específica que identifica um recurso ou serviço.
+* **Métodos HTTP x CRUD:**
+  * `POST` → Create
+  * `GET` → Read
+  * `PUT` → Update
+  * `DELETE` → Delete
+
+### B. Quarkus REST, Jakarta REST e Ecossistema
+* **Implementação padrão:** O **Quarkus REST** implementa a especificação **Jakarta REST** (antigo JAX-RS).
+* **Conexão entre stacks:** Apesar da rivalidade aparente entre stacks/frameworks, o ecossistema Java é fortemente interligado por padrões abertos e contribuições da comunidade (por exemplo, o próprio Spring também dialoga com bases do Jakarta EE), então evoluções em um lado acabam influenciando o outro.
+* **Modelo de execução:** Apoiado no **Vert.x**, funciona em modo reativo com suporte a *endpoints* *blocking* e *non-blocking*.
+* **Consumo de APIs:** Para chamar serviços externos, usa-se um REST Client via extensão **Quarkus REST Client**.
+
+### C. Convenções e Padrões de Projeto
+* **Nomenclatura:**
+  * Recursos expostos (endpoints): `...Resource`
+  * Clientes de integração externa: `...Service`
+* **Media Types (`@Produces` e `@Consumes`):**
+  * `@Produces`: define o formato de saída trafegado pelo *endpoint*.
+  * `@Consumes`: define o formato esperado na entrada enviada pelo usuário.
+  * **Boa prática:** Declarar `@Produces` e `@Consumes` no nível da classe para valer por padrão em todos os *endpoints*, sobrescrevendo apenas nas exceções.
+* **Prefixo global da aplicação:** Criar uma classe estendendo `Application` para definir o *path* base comum a todos os *endpoints* da API.
