@@ -126,3 +126,79 @@
   - `@Consumes`: define o formato esperado na entrada enviada pelo usuário.
   - **Boa prática:** Declarar `@Produces` e `@Consumes` no nível da classe para valer por padrão em todos os _endpoints_, sobrescrevendo apenas nas exceções.
 - **Prefixo global da aplicação:** Criar uma classe estendendo `Application` para definir o _path_ base comum a todos os _endpoints_ da API.
+
+
+## 6. Quarkus: Uso da API Fault Tolerance
+
+* **O que resolve:** Proteger sistemas distribuídos contra falhas em cascata, indisponibilidade e lentidão em comunicações de rede (como chamadas REST a serviços externos), garantindo degradação controlada e uma melhor experiência do usuário (UX).
+
+---
+
+### A. SmallRye, MicroProfile e Setup
+
+* **MicroProfile Fault Tolerance:** Especificação voltada para resiliência em arquiteturas distribuídas e *cloud native*.
+* **SmallRye:** Projeto ligado ao Quarkus que reúne APIs e implementações voltadas para desenvolvimento *cloud native* (incluindo, mas não limitado ao MicroProfile).
+* **Adicionando extensões via Maven Wrapper:**
+
+  ```bash
+  ./mvnw quarkus:add-extension -Dextensions="quarkus-smallrye-fault-tolerance"
+  ```
+* **Onde aplicar:** Principalmente nos pontos mais críticos de falha — no caso do projeto, a comunicação com o serviço remoto (API do Harry Potter), mas pode ser aplicado em qualquer método/componente necessário.
+
+---
+
+### B. Estratégias Básicas: `@Timeout` e `@Fallback`
+
+* **`@Timeout`:** Define um tempo máximo de espera para a execução (por padrão é `1000L` ms / 1s; na aula, configurado para `3000L` ms / 3s).
+  * **Por quê?** Mesmo em APIs sem SLA ou públicas (que podem cair a qualquer momento), a sua aplicação precisa assumir a responsabilidade de não travar aguardando uma resposta indefinidamente.
+* **`@Fallback`:** Define um método alternativo caso a chamada principal falhe ou estoure o timeout.
+  * **Regra de ouro (assinatura):** O método de *fallback* **deve ter a mesma assinatura** do método protegido (mesmo número/tipo de parâmetros e mesmo tipo de retorno).
+  * **Impacto:** Melhora tanto a estabilidade da aplicação quanto a UX, oferecendo uma resposta degradada e estruturada em vez de um erro bruto.
+
+---
+
+### C. O Pattern `Circuit Breaker` (e a Realidade sobre Microsserviços)
+
+* **Nota de arquitetura (Microsserviços):** Microsserviços são feitos muito mais para **escalar pessoas/times** do que para escalar software. Serviços "micro" podem ter mais linhas de código e complexidade do que monólitos inteiros, desde que estejam sob responsabilidade de um time especializado.
+* **Analogia do disjuntor:** Quando há uma sobrecarga elétrica na sala, o disjuntor **abre o circuito**, interrompendo a energia para evitar que os eletrodomésticos queimem.
+* **Na programação distribuída:** Evita falhas em cascata e filas infinitas quando um serviço na ponta fica lento ou indisponível. O Circuit Breaker assume que há um problema, bloqueia novas chamadas por um período e depois testa a recuperação, permitindo degradação controlada.
+
+#### Parâmetros Principais (`@CircuitBreaker`)
+
+| Parâmetro | Valor na Aula | O que faz |
+| :--- | :--- | :--- |
+| `requestVolumeThreshold` | `2` | Quantidade mínima de requisições em uma janela para que o disjuntor avalie se deve abrir ou não. |
+| `failureRatio` | `0.5` | Taxa mínima de falhas (50%) dentro da janela analisada necessária para disparar a abertura do circuito. |
+| `delay` | `3000L` | Tempo (em milissegundos) que o circuito permanece aberto bloqueando requisições antes de tentar novamente. |
+| `successThreshold` | `2` | Número de chamadas bem-sucedidas consecutivas necessárias para fechar o circuito novamente e normalizar o fluxo. |
+
+---
+
+### D. Health Check (Liveness e Readiness)
+
+* **O que resolve:** Permitir que orquestradores (como o **Kubernetes**) saibam a saúde real dos *pods* para decidir quando reiniciar um container ou quando direcionar tráfego para ele.
+* **Liveness Probe:** Verifica se a aplicação está **viva** (se não estiver, o orquestrador reinicia o *pod*).
+* **Readiness Probe:** Verifica se a aplicação está **pronta** para receber requisições (se não estiver, o tráfego é temporariamente desviado/evitado).
+
+
+## 7. Quarkus: Persistência de Dados com Panache
+
+* **O que resolve:** Simplificar o uso do Hibernate (principal implementação do JPA / Jakarta Persistence), eliminando boilerplate e complexidade desnecessária para operações simples de persistência.
+* **Ambiente inicial (H2):** Uso do **H2** (banco de dados em memória) para acelerar o início do projeto, permitindo migrar posteriormente para um banco relacional tradicional sem travar o desenvolvimento.
+
+### A. `PanacheEntity` e o Debate do Encapsulamento
+* **Atributos `public` vs. `private`:** Ao estender `PanacheEntity` e declarar os campos como `public`, o próprio Panache gerencia o acesso e as transformações em bytecode automaticamente. Caso declare como `private`, você assume o controle manual.
+* **A filosofia ("encapsulamento fake"):** A maioria dos getters e setters gerados em entidades de domínio não tem regra de proteção real — apenas expõem o atributo. O Panache assume essa realidade de forma pragmática para reduzir verbosidade.
+
+### B. Ciclo de Vida, Transações e Métodos Prontos
+* **Geração de ID:** Ao criar um novo registro, sempre garanta que o `id` está `null` — o Panache gera e preenche o identificador automaticamente.
+* **Persistência (`persist`):** Na inserção (ex.: `Pessoa`), o Panache faz o *attach* da entidade, define o `id` e atualiza o objeto dentro do contexto transacional, permitindo retornar o próprio objeto recebido no `POST` já atualizado.
+* **Transações (`@Transactional`):** Sempre anote métodos que alteram estado no banco com `@Transactional`.
+* **Operações herdadas mais comuns:**
+  * `listAll()` — lista todos os registros
+  * `persist()` — persiste uma nova entidade
+  * `findById()` — busca por identificador
+  * `deleteById()` — remove pelo identificador
+
+### C. Custom Finders
+* **Consultas específicas:** Para regras que não vêm prontas nos métodos base (ex.: buscar pessoas nascidas no ano 2000), criam-se métodos estáticos personalizados diretamente na própria entidade (`Pessoa`), mantendo a regra de consulta próxima do modelo no padrão *Active Record*.

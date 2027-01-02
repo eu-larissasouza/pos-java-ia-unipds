@@ -1,4 +1,4 @@
-package br.com.unipds;
+package br.com.unipds.resource;
 
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;

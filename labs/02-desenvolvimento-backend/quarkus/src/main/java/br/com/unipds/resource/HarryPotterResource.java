@@ -1,5 +1,6 @@
-package br.com.unipds;
+package br.com.unipds.resource;
 
+import br.com.unipds.service.HarryPotterService;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;

@@ -424,6 +424,16 @@
         gap: 8px;
       }
 
+      .plan-card summary {
+        cursor: pointer;
+        font-weight: 700;
+      }
+      .plan-card ul {
+        margin: 10px 0 0 18px;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
       .empty {
         text-align: center;
         padding: 34px 16px;
@@ -662,6 +672,19 @@
         </div>
       </div>
 
+      <details class="progress-card plan-card">
+        <summary>🗓️ Meu plano de estudos (atualizado em 31/12/2026)</summary>
+        <ul>
+          <li><strong>Piso:</strong> 1 aula por dia, todos os dias.</li>
+          <li><strong>Meta:</strong> 9 aulas por semana (2 dias com 2 aulas), se não ficar pesado.</li>
+          <li><strong>Aulas curtas:</strong> em Quarkus/Spring, dá para juntar duas (até cerca de 1h de vídeo, 2h a 2h30 de estudo).</li>
+          <li><strong>Disciplina 2:</strong> até 29/01/2027 • <strong>Disciplina 3:</strong> 30/01/2027 a 22/02/2027.</li>
+          <li><strong>Depois de sincronizar:</strong> 1 disciplina por mês.</li>
+          <li><strong>Prazo final:</strong> 12/10/2027 (12 meses a partir do 1º acesso, em 12/10/2026).</li>
+          <li><strong>Se faltar matéria (PDR):</strong> 3 meses para concluir, R$ 250 por pedido, até 2 pedidos por disciplina (suporte, 31/12/2026).</li>
+        </ul>
+      </details>
+
       <main id="app"></main>
     </div>
 
@@ -671,8 +694,8 @@
         <h3>➕ Importar Disciplina via Markdown</h3>
         <p class="modal-sub">
           Cole a lista de aulas no formato abaixo (ou baixe o template) e o
-          próprio site calcula a <strong>fila corrida</strong> priorizando
-          <strong>dias úteis com meta maior</strong>.
+          próprio site calcula a <strong>fila corrida</strong> no seu ritmo
+          (padrão: 1 aula por dia).
         </p>
 
         <div class="template-bar">
@@ -702,12 +725,12 @@
               id="impWeekdayGoal"
               min="0"
               max="20"
-              value="4"
+              value="1"
             />
           </div>
           <div class="form-field">
             <label for="impSatGoal">Sábado (aulas/dia)</label>
-            <input type="number" id="impSatGoal" min="0" max="20" value="2" />
+            <input type="number" id="impSatGoal" min="0" max="20" value="1" />
           </div>
           <div class="form-field">
             <label for="impSunGoal">Domingo (aulas/dia)</label>
@@ -767,7 +790,7 @@
       <div class="modal">
         <h3>Resetar progresso?</h3>
         <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 16px">
-          Isso volta todas as marcações padrão (D0, D1 e as 4 primeiras aulas da
+          Isso volta todas as marcações padrão (D0, D1 e as 6 primeiras aulas da
           D2). As disciplinas importadas por você continuarão salvas.
         </p>
         <div class="modal-actions">
@@ -1049,7 +1072,7 @@
           short: 'Disciplina 2',
           title: 'Disciplina 2 — Desenvolvimento de Aplicações Backend',
           subtitle:
-            'Quarkus, Spring Boot, Kafka e IA Corporativa com LangChain4j',
+            'Quarkus, Spring Boot, Kafka e IA com LangChain4j • Plano: até 29/01/2027',
           items: [
             {
               id: 'd2_1',
@@ -1078,209 +1101,222 @@
             },
             {
               id: 'd2_5',
-              group: 'Bônus Natal (24–25/12) ou Sáb, 26/12',
+              group: 'Quarkus (Início)',
               title: 'Quarkus - Desenvolvimento e Consumo de APIs REST',
-              tag: 'Bônus Natal'
+              defaultDone: true
             },
             {
               id: 'd2_6',
-              group: 'Sáb, 26/12',
-              title: 'Quarkus - Uso da API Fault Tolerance'
+              group: 'Quarkus (Início)',
+              title: 'Quarkus - Uso da API Fault Tolerance',
+              defaultDone: true
             },
             {
               id: 'd2_7',
-              group: 'Dom, 27/12 (noite)',
-              title: 'Quarkus - Persistência de Dados com Panache'
+              group: 'Qui, 31/12',
+              title: 'Quarkus - Persistência de Dados com Panache',
+              hint: 'Vídeo: 31:33'
             },
             {
               id: 'd2_8',
-              group: 'Seg, 28/12',
-              title: 'Quarkus - Autenticação e Segurança com JWT e RBAC'
+              group: 'Sex, 01/01',
+              title: 'Quarkus - Autenticação e Segurança com JWT e RBAC',
+              hint: 'Vídeo: 20:07'
             },
             {
               id: 'd2_9',
-              group: 'Seg, 28/12',
-              title: 'Quarkus - Observabilidade com OpenTelemetry'
+              group: 'Sex, 01/01',
+              title: 'Quarkus - Observabilidade com OpenTelemetry',
+              hint: 'Vídeo: 24:21'
             },
             {
               id: 'd2_10',
-              group: 'Seg, 28/12',
-              title: 'Spring - Introdução e Configuração do Projeto'
+              group: 'Sáb, 02/01',
+              title: 'Spring - Introdução e Configuração do Projeto',
+              hint: 'Vídeo: 32:02'
             },
             {
               id: 'd2_11',
-              group: 'Seg, 28/12',
-              title: 'Spring - Criação de APIs Rest'
+              group: 'Sáb, 02/01',
+              title: 'Spring - Criação de APIs Rest',
+              hint: 'Vídeo: 30:44'
             },
             {
               id: 'd2_12',
-              group: 'Ter, 29/12',
-              title: 'Spring - Arquitetura Multicamadas e Documentação'
+              group: 'Dom, 03/01',
+              title: 'Spring - Arquitetura Multicamadas e Documentação',
+              hint: 'Vídeo: 21:54'
             },
             {
               id: 'd2_13',
-              group: 'Ter, 29/12',
-              title: 'Spring - Integração com JPA'
+              group: 'Dom, 03/01',
+              title: 'Spring - Integração com JPA',
+              hint: 'Vídeo: 40:31'
             },
             {
               id: 'd2_14',
-              group: 'Ter, 29/12',
+              group: 'Seg, 04/01',
               title:
-                'Spring - JPA - Services, Query By Method Name e conclusão da API'
+                'Spring - JPA - Services, Query By Method Name e conclusão da API',
+              hint: 'Vídeo: 46:01'
             },
             {
               id: 'd2_15',
-              group: 'Ter, 29/12',
-              title: 'Spring - Controle Transacional'
+              group: 'Ter, 05/01',
+              title: 'Spring - Controle Transacional',
+              hint: 'Vídeo: 28:22'
             },
             {
               id: 'd2_16',
-              group: 'Qua, 30/12',
-              title: 'Spring - Autenticação com JWT e Oauth'
+              group: 'Ter, 05/01',
+              title: 'Spring - Autenticação com JWT e Oauth',
+              hint: 'Vídeo: 28:37'
             },
             {
               id: 'd2_17',
-              group: 'Qua, 30/12',
-              title: 'Spring - Geração de Token / Login + Oauth'
+              group: 'Qua, 06/01',
+              title: 'Spring - Geração de Token / Login + Oauth',
+              hint: 'Vídeo: 35:11'
             },
             {
               id: 'd2_18',
-              group: 'Qua, 30/12',
-              title: 'Spring - Exemplo de OAuth2 com Google'
+              group: 'Qua, 06/01',
+              title: 'Spring - Exemplo de OAuth2 com Google',
+              hint: 'Vídeo: 08:04'
             },
-            { id: 'd2_19', group: 'Qua, 30/12', title: 'Spring - WebFlux' },
+            { id: 'd2_19', group: 'Qui, 07/01', title: 'Spring - WebFlux',
+              hint: 'Vídeo: 29:14' },
             {
               id: 'd2_20',
-              group: 'Bônus Ano Novo (31/12–01/01) ou Sáb, 02/01',
-              title: 'Kafka e Quarkus - O que é Mensageria?',
-              tag: 'Bônus Ano Novo'
+              group: 'Sex, 08/01',
+              title: 'Kafka e Quarkus - O que é Mensageria?'
             },
             {
               id: 'd2_21',
-              group: 'Sáb, 02/01',
+              group: 'Sáb, 09/01',
               title: 'Kafka e Quarkus - Fundamentos de Kafka'
             },
             {
               id: 'd2_22',
-              group: 'Dom, 03/01 (noite)',
+              group: 'Dom, 10/01',
               title:
                 'Kafka e Quarkus - Consumidor com Quarkus Reactive Messaging'
             },
             {
               id: 'd2_23',
-              group: 'Seg, 04/01',
+              group: 'Seg, 11/01',
               title: 'Kafka e Quarkus - Produtor com Quarkus Reactive Messaging'
             },
             {
               id: 'd2_24',
-              group: 'Seg, 04/01',
+              group: 'Ter, 12/01',
               title: 'Kafka e Quarkus - Resolução da Atividade Prática'
             },
             {
               id: 'd2_25',
-              group: 'Seg, 04/01',
+              group: 'Qua, 13/01',
               title:
                 'Extra: Fullstack, Backend, Frontend: diferenças, salários e mercado',
               tag: 'Extra'
             },
             {
               id: 'd2_26',
-              group: 'Seg, 04/01',
+              group: 'Qua, 13/01',
               title:
                 'IA Corporativa com Java e Langchain4j - Produtividade com Ferramentas de IA para Desenvolvedores'
             },
             {
               id: 'd2_27',
-              group: 'Ter, 05/01',
+              group: 'Qui, 14/01',
               title:
                 'IA Corporativa com Java e Langchain4j - Overview e Fundamentos'
             },
             {
               id: 'd2_28',
-              group: 'Ter, 05/01',
+              group: 'Sex, 15/01',
               title:
                 'IA Corporativa com Java e Langchain4j - Como um LLM "Pensa" e o Papel do Langchain4j'
             },
             {
               id: 'd2_29',
-              group: 'Ter, 05/01',
+              group: 'Sáb, 16/01',
               title:
                 'IA Corporativa com Java e Langchain4j - Construindo seu Primeiro AI Service'
             },
             {
               id: 'd2_30',
-              group: 'Ter, 05/01',
+              group: 'Dom, 17/01',
               title:
                 'IA Corporativa com Java e Langchain4j - Porque RAG? Arquitetura de um Pipeline de Conhecimento'
             },
             {
               id: 'd2_31',
-              group: 'Qua, 06/01',
+              group: 'Seg, 18/01',
               title:
                 'IA Corporativa com Java e Langchain4j - Ingestão de Dados com EasyRAG'
             },
             {
               id: 'd2_32',
-              group: 'Qua, 06/01',
+              group: 'Ter, 19/01',
               title: 'IA Corporativa com Java e Langchain4j - Vector Database'
             },
             {
               id: 'd2_33',
-              group: 'Qua, 06/01',
+              group: 'Qua, 20/01',
               title:
                 'IA Corporativa com Java e Langchain4j - RAG com Vector Database na Prática'
             },
             {
               id: 'd2_34',
-              group: 'Qua, 06/01',
+              group: 'Qui, 21/01',
               title:
                 'IA Corporativa com Java e Langchain4j - De Chatbots a Agentes Autônomos'
             },
             {
               id: 'd2_35',
-              group: 'Qui, 07/01',
+              group: 'Sex, 22/01',
               title:
                 'IA Corporativa com Java e Langchain4j - Capacidades de Agentes com Tools'
             },
             {
               id: 'd2_36',
-              group: 'Qui, 07/01',
+              group: 'Sáb, 23/01',
               title:
                 'IA Corporativa com Java e Langchain4j - Conectando Tools e Gerenciando Memória'
             },
             {
               id: 'd2_37',
-              group: 'Qui, 07/01',
+              group: 'Dom, 24/01',
               title:
                 'IA Corporativa com Java e Langchain4j - Gerenciamento de Estado e Validação'
             },
             {
               id: 'd2_38',
-              group: 'Qui, 07/01',
+              group: 'Seg, 25/01',
               title:
                 'IA Corporativa com Java e Langchain4j - Model Context Protocol (MCP): Teoria e Arquitetura'
             },
             {
               id: 'd2_39',
-              group: 'Sex, 08/01 (fecha Disciplina 2)',
+              group: 'Ter, 26/01',
               title:
                 'IA Corporativa com Java e Langchain4j - Criando MCP Server'
             },
             {
               id: 'd2_40',
-              group: 'Sex, 08/01 (fecha Disciplina 2)',
+              group: 'Qua, 27/01',
               title:
                 'IA Corporativa com Java e Langchain4j - Conectando e Integrando o MCP Client'
             },
             {
               id: 'd2_41',
-              group: 'Sex, 08/01 (fecha Disciplina 2)',
+              group: 'Qui, 28/01',
               title:
                 'IA Corporativa com Java e Langchain4j - Novos Vetores de Ataque e Guardrails'
             },
             {
               id: 'd2_42',
-              group: 'Sex, 08/01 (fecha Disciplina 2)',
+              group: 'Sex, 29/01',
               title:
                 'IA Corporativa com Java e Langchain4j - (última aula da lista)'
             }
@@ -1290,131 +1326,131 @@
           id: 'd3',
           short: 'Disciplina 3',
           title: 'Disciplina 3 — Fundamentos de Front-End com React',
-          subtitle: 'Cronograma sugerido: 09/01 a 15/01',
+          subtitle: 'Plano: 30/01/2027 a 22/02/2027',
           items: [
             {
               id: 'd3_1',
-              group: 'Sáb, 09/01',
+              group: 'Sáb, 30/01',
               title: 'Introdução ao Front-End Moderno'
             },
             {
               id: 'd3_2',
-              group: 'Sáb, 09/01',
+              group: 'Dom, 31/01',
               title: 'Primeiros Passos com React (Parte 1)'
             },
             {
               id: 'd3_3',
-              group: 'Dom, 10/01 (noite)',
+              group: 'Seg, 01/02',
               title: 'Primeiros Passos com React (Parte 2)'
             },
             {
               id: 'd3_4',
-              group: 'Seg, 11/01',
+              group: 'Ter, 02/02',
               title: 'Primeiros Passos com React (Parte 3)'
             },
             {
               id: 'd3_5',
-              group: 'Seg, 11/01',
+              group: 'Qua, 03/02',
               title: 'Primeiros Passos com React (Parte 4)'
             },
             {
               id: 'd3_6',
-              group: 'Seg, 11/01',
+              group: 'Qui, 04/02',
               title: 'Comunicação com APIs (Parte 1)'
             },
             {
               id: 'd3_7',
-              group: 'Seg, 11/01',
+              group: 'Sex, 05/02',
               title: 'Comunicação com APIs (Parte 2)'
             },
             {
               id: 'd3_8',
-              group: 'Ter, 12/01',
+              group: 'Sáb, 06/02',
               title: 'Autenticação (Parte 1)'
             },
             {
               id: 'd3_9',
-              group: 'Ter, 12/01',
+              group: 'Dom, 07/02',
               title: 'Autenticação (Parte 2)'
             },
             {
               id: 'd3_10',
-              group: 'Ter, 12/01',
+              group: 'Seg, 08/02',
               title: 'Autenticação (Parte 3)'
             },
             {
               id: 'd3_11',
-              group: 'Ter, 12/01',
+              group: 'Ter, 09/02',
               title: 'Autenticação (Parte 4)'
             },
             {
               id: 'd3_12',
-              group: 'Qua, 13/01',
+              group: 'Qua, 10/02',
               title: 'Autenticação (Parte 5)'
             },
             {
               id: 'd3_13',
-              group: 'Qua, 13/01',
+              group: 'Qui, 11/02',
               title: 'Projeto Guiado: Mini App Completo (Parte 1)'
             },
             {
               id: 'd3_14',
-              group: 'Qua, 13/01',
+              group: 'Sex, 12/02',
               title: 'Projeto Guiado: Mini App Completo (Parte 2)'
             },
             {
               id: 'd3_15',
-              group: 'Qua, 13/01',
+              group: 'Sáb, 13/02',
               title: 'Projeto Guiado: Mini App Completo (Parte 3)'
             },
             {
               id: 'd3_16',
-              group: 'Qui, 14/01',
+              group: 'Dom, 14/02',
               title: 'Projeto Guiado: Mini App Completo (Parte 4)'
             },
             {
               id: 'd3_17',
-              group: 'Qui, 14/01',
+              group: 'Seg, 15/02',
               title: 'Projeto Guiado: Mini App Completo (Parte 5)'
             },
             {
               id: 'd3_18',
-              group: 'Qui, 14/01',
+              group: 'Ter, 16/02',
               title: 'Projeto Guiado: Mini App Completo (Parte 6)'
             },
             {
               id: 'd3_19',
-              group: 'Qui, 14/01',
+              group: 'Qua, 17/02',
               title: 'Projeto Guiado: Mini App Completo (Parte 7)'
             },
             {
               id: 'd3_20',
-              group: 'Sex, 15/01 (fecha Disciplina 3)',
+              group: 'Qui, 18/02',
               title: 'Projeto Guiado: Mini App Completo (Parte 8)'
             },
             {
               id: 'd3_21',
-              group: 'Sex, 15/01 (fecha Disciplina 3)',
+              group: 'Sex, 19/02',
               title: 'Entrevistas Técnicas e Desafios Reais (Parte 1)'
             },
             {
               id: 'd3_22',
-              group: 'Sex, 15/01 (fecha Disciplina 3)',
+              group: 'Sáb, 20/02',
               title: 'Entrevistas Técnicas e Desafios Reais (Parte 2)'
             },
             {
               id: 'd3_23',
-              group: 'Sex, 15/01 (fecha Disciplina 3)',
+              group: 'Dom, 21/02',
               title: 'Entrevistas Técnicas e Desafios Reais (Parte 3)'
             },
             {
               id: 'd3_24',
-              group: 'Sex, 15/01 (fecha Disciplina 3)',
+              group: 'Seg, 22/02',
               title: 'Entrevistas Técnicas e Desafios Reais (Parte 4)'
             },
             {
               id: 'd3_25',
-              group: 'Sex, 15/01 (fecha Disciplina 3)',
+              group: 'Seg, 22/02',
               title: 'Extra - Roadmap de Estudos',
               tag: 'Extra'
             }
@@ -1423,35 +1459,43 @@
       ]
 
       const UPCOMING = [
-        { title: '4 - Arquitetura de Sistemas', when: '10/01/2027' },
+        { title: '4 - Arquitetura de Sistemas', when: '10/01/2027',
+          plan: 'Meta (9/sem): 23/02/2027 a 21/03/2027 • Piso (7/sem): até 29/03/2027' },
         {
           title: '5 - Software Design e System Design',
-          when: '09/02/2027'
+          when: '09/02/2027',
+          plan: 'Meta (9/sem): 22/03/2027 a 17/04/2027 • Piso (7/sem): até 03/05/2027'
         },
         {
           title: '6 - Concorrência e Multithreading em Java',
-          when: '11/03/2027'
+          when: '11/03/2027',
+          plan: 'Meta (9/sem): 18/04/2027 a 15/05/2027 • Piso (7/sem): até 07/06/2027'
         },
         {
           title:
             '7 - Infraestrutura e Cloud Computing com Docker, Kubernetes e AWS',
-          when: '10/04/2027'
+          when: '10/04/2027',
+          plan: 'Meta (9/sem): 16/05/2027 a 12/06/2027 • Piso (7/sem): até 12/07/2027'
         },
         {
           title: '8 - Bancos de Dados Relacionais e NoSQL',
-          when: '10/05/2027'
+          when: '10/05/2027',
+          plan: 'Meta (9/sem): 13/06/2027 a 10/07/2027 • Piso (7/sem): até 16/08/2027'
         },
         {
           title: '9 - Testes Automatizados e Qualidade de Código',
-          when: '09/06/2027'
+          when: '09/06/2027',
+          plan: 'Meta (9/sem): 11/07/2027 a 07/08/2027 • Piso (7/sem): até 20/09/2027'
         },
         {
           title: '10 - Como Atrair as Melhores Vagas do Mercado',
-          when: '09/07/2027'
+          when: '09/07/2027',
+          plan: 'Meta (9/sem): 08/08/2027 a 04/09/2027 • Piso (7/sem): até 25/10/2027'
         },
         {
           title: '11 - Como Passar em Qualquer Entrevista Técnica',
-          when: '08/08/2027'
+          when: '08/08/2027',
+          plan: 'Meta (9/sem): 05/09/2027 a 02/10/2027 • Piso (7/sem): até 29/11/2027'
         }
       ]
 
@@ -1486,6 +1530,18 @@
           return getDefaultState()
         }
       })()
+
+      // Marca uma única vez as aulas concluídas em 31/12, sem apagar o progresso salvo
+      const SEED_KEY = 'pos_java_ia_seed_2026_12_31'
+      if (!localStorage.getItem(SEED_KEY)) {
+        state.d2_5 = true
+        state.d2_6 = true
+        saveStateSeed()
+      }
+      function saveStateSeed() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+        localStorage.setItem(SEED_KEY, '1')
+      }
 
       let collapsed = { upcoming: true }
       getAllData().forEach(d => {
@@ -1721,11 +1777,11 @@
         }
         const wd = Math.max(
           0,
-          parseInt(document.getElementById('impWeekdayGoal').value || '4', 10)
+          parseInt(document.getElementById('impWeekdayGoal').value || '1', 10)
         )
         const sat = Math.max(
           0,
-          parseInt(document.getElementById('impSatGoal').value || '2', 10)
+          parseInt(document.getElementById('impSatGoal').value || '1', 10)
         )
         const sun = Math.max(
           0,
@@ -1960,7 +2016,7 @@
             header.innerHTML = `
               <div>
                 <div class="disc-title">Próximas Disciplinas (4 a 11)</div>
-                <div class="disc-meta">Datas previstas de liberação</div>
+                <div class="disc-meta">Liberação e plano de estudo (estimativa de 35 aulas cada)</div>
               </div>
               <div class="disc-badge">
                 ${collapsed.upcoming && !q ? 'Abrir ▾' : 'Fechar ▴'}
@@ -1976,7 +2032,7 @@
             upMatched.forEach(u => {
               const row = document.createElement('div')
               row.className = 'upcoming-item'
-              row.innerHTML = `<span>${u.title}</span><span class="tag tag-date">${u.when}</span>`
+              row.innerHTML = `<span>${u.title}<div class="item-hint">${u.plan}</div></span><span class="tag tag-date" title="Liberação">${u.when}</span>`
               body.appendChild(row)
             })
             card.appendChild(body)
@@ -2026,7 +2082,7 @@
       const importModal = document.getElementById('importModal')
       document.getElementById('openImportModal').onclick = () => {
         if (!document.getElementById('impStartDate').value) {
-          document.getElementById('impStartDate').value = '16/01/2027'
+          document.getElementById('impStartDate').value = '23/02/2027'
         }
         updateImportPreview()
         importModal.classList.add('open')
@@ -2081,11 +2137,11 @@
         }
         const wd = Math.max(
           0,
-          parseInt(document.getElementById('impWeekdayGoal').value || '4', 10)
+          parseInt(document.getElementById('impWeekdayGoal').value || '1', 10)
         )
         const sat = Math.max(
           0,
-          parseInt(document.getElementById('impSatGoal').value || '2', 10)
+          parseInt(document.getElementById('impSatGoal').value || '1', 10)
         )
         const sun = Math.max(
           0,
